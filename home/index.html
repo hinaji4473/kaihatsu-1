@@ -44,31 +44,47 @@
     </section>
 
     <h2 class="section-title">メニュー</h2>
-    <section class="cards">
-      <a href="../todo/index.html" class="card card--link">
-        <span class="card__tag">利用できます</span>
-        <h3 class="card__title">TODO</h3>
-        <p class="card__body">やることを追加して、終わったらチェックします。</p>
+    <section class="stats">
+      <a href="../todo/index.html" class="stat stat--link">
+        <p class="stat__label">未完了のTODO</p>
+        <p class="stat__value" id="stat-todo">--</p>
+        <p class="stat__sub" id="stat-todo-sub"></p>
       </a>
-      <a href="../shift/index.html" class="card card--link">
-        <span class="card__tag">利用できます</span>
-        <h3 class="card__title">シフト</h3>
-        <p class="card__body">勤務先とシフトを登録して、月ごとに確認します。</p>
+      <a href="../income/index.html" class="stat stat--link">
+        <p class="stat__label" id="stat-income-label">今月の見込み収入</p>
+        <p class="stat__value" id="stat-income">--</p>
+        <p class="stat__sub" id="stat-income-sub"></p>
       </a>
-      <a href="../income/index.html" class="card card--link">
-        <span class="card__tag">利用できます</span>
-        <h3 class="card__title">収入</h3>
-        <p class="card__body">シフトから、月ごとの見込み収入を計算します。</p>
+      <a href="../shift/index.html" class="stat stat--link">
+        <p class="stat__label">次のシフト</p>
+        <p class="stat__value stat__value--text" id="stat-shift">--</p>
+        <p class="stat__sub" id="stat-shift-sub"></p>
       </a>
     </section>
   </main>
 
   <script type="module">
-    import { auth } from "../firebase.js";
+    import { auth, db } from "../firebase.js";
     import {
       onAuthStateChanged,
       signOut
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      collection,
+      onSnapshot,
+      query,
+      where,
+      orderBy,
+      limit
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const statTodo = document.getElementById("stat-todo");
+    const statTodoSub = document.getElementById("stat-todo-sub");
+    const statIncomeLabel = document.getElementById("stat-income-label");
+    const statIncome = document.getElementById("stat-income");
+    const statIncomeSub = document.getElementById("stat-income-sub");
+    const statShift = document.getElementById("stat-shift");
+    const statShiftSub = document.getElementById("stat-shift-sub");
 
     const hour = new Date().getHours();
     let greeting = "こんにちは";
@@ -85,9 +101,164 @@
       weekday: "long"
     });
 
-    // ログイン状態が変わったときに呼ばれる(ログアウトした直後も呼ばれる)
+    function pad(n) {
+      return String(n).padStart(2, "0");
+    }
+
+    function dateKey(d) {
+      return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+    }
+
+    function toMinutes(hhmm) {
+      const [h, m] = hhmm.split(":").map(Number);
+      return h * 60 + m;
+    }
+
+    // 日をまたぐシフト(終了が開始より前)は、翌日の終了として計算する
+    function workedMinutes(start, end, breakMinutes) {
+      const total = (toMinutes(end) - toMinutes(start) + 1440) % 1440;
+      return total - breakMinutes;
+    }
+
+    function yen(n) {
+      return "¥" + Number(n).toLocaleString("ja-JP");
+    }
+
+    let unsubscribers = [];
+    let upcomingShifts = [];
+
+    function stopListening() {
+      for (const unsubscribe of unsubscribers) {
+        unsubscribe();
+      }
+      unsubscribers = [];
+    }
+
+    function startListening(uid) {
+      stopListening();
+      const now = new Date();
+
+      // 未完了のTODO
+      unsubscribers.push(onSnapshot(
+        query(collection(db, "users", uid, "todos"), where("done", "==", false)),
+        (snapshot) => {
+          const nowMs = Date.now();
+          let overdue = 0;
+          snapshot.forEach((d) => {
+            const due = d.data().dueAt;
+            if (due && due.toMillis() < nowMs) {
+              overdue += 1;
+            }
+          });
+          statTodo.textContent = snapshot.size + "件";
+          if (overdue > 0) {
+            statTodoSub.textContent = "期限切れ " + overdue + "件";
+            statTodoSub.classList.add("is-alert");
+          } else {
+            statTodoSub.textContent = snapshot.size === 0 ? "すべて完了しています" : "";
+            statTodoSub.classList.remove("is-alert");
+          }
+        },
+        (error) => {
+          console.error(error);
+          statTodo.textContent = "--";
+        }
+      ));
+
+      // 今月の見込み収入
+      const monthStart = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-01";
+      const nextMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+      const monthEnd = nextMonth.getFullYear() + "-" + pad(nextMonth.getMonth() + 1) + "-01";
+      statIncomeLabel.textContent = (now.getMonth() + 1) + "月の見込み収入";
+
+      unsubscribers.push(onSnapshot(
+        query(
+          collection(db, "users", uid, "shifts"),
+          where("date", ">=", monthStart),
+          where("date", "<", monthEnd)
+        ),
+        (snapshot) => {
+          let sum = 0;
+          const days = new Set();
+          snapshot.forEach((d) => {
+            const s = d.data();
+            const minutes = workedMinutes(s.start, s.end, s.breakMinutes);
+            sum += Math.floor((minutes * s.hourlyWage) / 60) + s.transport;
+            days.add(s.date);
+          });
+          statIncome.textContent = yen(sum);
+          statIncomeSub.textContent = days.size === 0 ? "シフトは、まだありません" : "出勤 " + days.size + "日";
+        },
+        (error) => {
+          console.error(error);
+          statIncome.textContent = "--";
+        }
+      ));
+
+      // 次のシフト
+      unsubscribers.push(onSnapshot(
+        query(
+          collection(db, "users", uid, "shifts"),
+          where("date", ">=", dateKey(new Date(Date.now() - 86400000))),
+          orderBy("date"),
+          limit(20)
+        ),
+        (snapshot) => {
+          upcomingShifts = snapshot.docs.map((d) => d.data());
+          renderNextShift();
+        },
+        (error) => {
+          console.error(error);
+          statShift.textContent = "--";
+        }
+      ));
+    }
+
+    function dayLabel(dateStr) {
+      const today = new Date();
+      const tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
+      if (dateStr === dateKey(today)) return "今日";
+      if (dateStr === dateKey(tomorrow)) return "明日";
+      return new Date(dateStr + "T00:00:00").toLocaleDateString("ja-JP", {
+        month: "numeric",
+        day: "numeric",
+        weekday: "short"
+      });
+    }
+
+    // 終わっていない、いちばん近いシフトを選ぶ
+    function renderNextShift() {
+      const now = Date.now();
+      const candidates = upcomingShifts
+        .map((s) => {
+          const startAt = new Date(s.date + "T" + s.start + ":00");
+          const endAt = new Date(s.date + "T" + s.end + ":00");
+          if (endAt <= startAt) {
+            endAt.setDate(endAt.getDate() + 1);
+          }
+          return { ...s, startAt, endAt };
+        })
+        .filter((s) => s.endAt.getTime() > now)
+        .sort((a, b) => a.startAt - b.startAt);
+
+      if (candidates.length === 0) {
+        statShift.textContent = "予定なし";
+        statShiftSub.textContent = "";
+        return;
+      }
+
+      const next = candidates[0];
+      const ongoing = next.startAt.getTime() <= now;
+      statShift.textContent = dayLabel(next.date) + " " + next.start + "〜" + next.end;
+      statShiftSub.textContent = (ongoing ? "勤務中 ・ " : "") + next.workplaceName;
+    }
+
+    // 時間が進んだときに、表示を更新する
+    setInterval(renderNextShift, 60000);
+
     onAuthStateChanged(auth, (user) => {
       if (!user) {
+        stopListening();
         window.location.replace("../login/index.html");
         return;
       }
@@ -95,6 +266,7 @@
       document.getElementById("user-name").textContent = name + "さん";
       document.getElementById("greeting").textContent = greeting + "、" + name + "さん";
       document.body.classList.remove("is-checking");
+      startListening(user.uid);
     });
 
     // ページを離れるときに画面を隠す(保存された表示が、そのまま見えないようにする)
