@@ -1,0 +1,331 @@
+.panel__head--wrap {
+  flex-wrap: wrap;
+}
+
+.cal-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.today-btn {
+  padding: 7px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.today-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* 凡例 */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.dot--shift {
+  background: #14b8a6;
+}
+
+.dot--todo {
+  background: #6366f1;
+}
+
+.dot--overdue {
+  background: #ef4444;
+}
+
+/* 曜日 */
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-top: 14px;
+  text-align: center;
+}
+
+.weekday {
+  padding: 8px 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.weekday--sun {
+  color: #ef4444;
+}
+
+.weekday--sat {
+  color: #3b82f6;
+}
+
+/* カレンダー本体 */
+.cal {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 1px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3px;
+  min-width: 0;
+  min-height: 104px;
+  padding: 6px;
+  border: none;
+  border-radius: 0;
+  background: #fff;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.day:hover {
+  background: #f0fdfa;
+}
+
+.day:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.day.is-other {
+  background: #f8fafc;
+}
+
+.day.is-other .day__num {
+  color: #cbd5e1;
+}
+
+.day.is-selected {
+  background: #f0fdfa;
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.day__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 4px;
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.day.is-sun .day__num {
+  color: #ef4444;
+}
+
+.day.is-sat .day__num {
+  color: #3b82f6;
+}
+
+.day.is-today .day__num {
+  background: var(--accent);
+  color: #fff;
+}
+
+.day__chips {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.chip {
+  display: block;
+  min-width: 0;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 11px;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chip--shift {
+  background: #ccfbf1;
+  color: #115e59;
+}
+
+.chip--todo {
+  background: #e0e7ff;
+  color: #3730a3;
+}
+
+.chip--overdue {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.chip--done {
+  background: #f1f5f9;
+  color: #94a3b8;
+  text-decoration: line-through;
+}
+
+.chip--more {
+  background: none;
+  padding-left: 2px;
+  color: var(--muted);
+}
+
+/* 詳細 */
+.detail-group {
+  margin: 0 0 18px;
+}
+
+.detail-group__title {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.item__time {
+  flex: none;
+  width: 108px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.item__time--shift {
+  color: #0f766e;
+}
+
+.item__time--todo {
+  color: #4f46e5;
+}
+
+.item__time--overdue {
+  color: #dc2626;
+}
+
+.status {
+  flex: none;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+}
+
+.status--done {
+  background: #f1f5f9;
+  color: var(--muted);
+}
+
+.status--overdue {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.detail-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.detail-link {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 13px;
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.detail-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* スマホ: マスの中は、色の点だけにする */
+@media (max-width: 640px) {
+  .day {
+    min-height: 62px;
+    padding: 4px 2px;
+    align-items: center;
+  }
+
+  .day__num {
+    align-self: center;
+  }
+
+  .day__chips {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3px;
+  }
+
+  .chip {
+    width: 7px;
+    height: 7px;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 0;
+  }
+
+  .chip--shift {
+    background: #14b8a6;
+  }
+
+  .chip--todo {
+    background: #6366f1;
+  }
+
+  .chip--overdue {
+    background: #ef4444;
+  }
+
+  .chip--done {
+    background: #cbd5e1;
+  }
+
+  .chip--more {
+    display: none;
+  }
+
+  .item__time {
+    width: 84px;
+    font-size: 12px;
+  }
+}
