@@ -51,6 +51,7 @@
           <a href="#" class="link">パスワードを忘れた方</a>
         </div>
 
+        <p class="error" id="form-error"></p>
         <button type="submit" class="submit">ログイン</button>
       </form>
 
@@ -60,11 +61,21 @@
     </section>
   </main>
 
-  <script>
+    <script type="module">    import { auth } from "../firebase.js";
+    import {
+      signInWithEmailAndPassword,
+      setPersistence,
+      browserLocalPersistence,
+      browserSessionPersistence
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
     const form = document.getElementById("login-form");
     const emailInput = document.getElementById("email");
     const passwordInput = document.getElementById("password");
     const toggleButton = document.getElementById("toggle-password");
+    const rememberInput = form.querySelector('input[name="remember"]');
+    const submitButton = form.querySelector(".submit");
+    const formError = document.getElementById("form-error");
 
     toggleButton.addEventListener("click", () => {
       const isHidden = passwordInput.type === "password";
@@ -79,19 +90,56 @@
       return !empty;
     }
 
-    form.addEventListener("submit", (e) => {
+    function messageFor(code) {
+      switch (code) {
+        case "auth/invalid-credential":
+        case "auth/user-not-found":
+        case "auth/wrong-password":
+          return "メールアドレスまたはパスワードが違います";
+        case "auth/invalid-email":
+          return "メールアドレスの形式が正しくありません";
+        case "auth/too-many-requests":
+          return "試行回数が多すぎます。しばらくしてから、もう一度お試しください";
+        case "auth/network-request-failed":
+          return "通信に失敗しました。接続を確認してください";
+        default:
+          return "ログインに失敗しました。時間をおいて、もう一度お試しください";
+      }
+    }
+
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
+      formError.textContent = "";
+
       const emailOk = validate(emailInput, "email-error", "メールアドレスを入力してください");
       const passwordOk = validate(passwordInput, "password-error", "パスワードを入力してください");
-      if (emailOk && passwordOk) {
-      // 仮の動き: 入力が埋まっていればホーム画面へ移動する
-      // 本物の照合は、サーバーを作るissueで実装する
-      window.location.href = "../home/index.html";
+      if (!(emailOk && passwordOk)) {
+        return;
+      }
+
+      submitButton.disabled = true;
+      submitButton.textContent = "ログイン中…";
+
+      try {
+        // チェックあり: ブラウザを閉じてもログインしたまま / なし: 閉じるまで
+        await setPersistence(
+          auth,
+          rememberInput.checked ? browserLocalPersistence : browserSessionPersistence
+        );
+        await signInWithEmailAndPassword(auth, emailInput.value.trim(), passwordInput.value);
+        window.location.href = "../home/index.html";
+      } catch (error) {
+        console.error(error);
+        formError.textContent = messageFor(error.code);
+        submitButton.disabled = false;
+        submitButton.textContent = "ログイン";
       }
     });
-        if (new URLSearchParams(location.search).get("registered") === "1") {
+
+    if (new URLSearchParams(location.search).get("registered") === "1") {
       document.getElementById("notice").classList.add("is-visible");
     }
-  </script>
+    </script>
+
 </body>
 </html>

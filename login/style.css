@@ -395,4 +395,9 @@ input.is-invalid {
 .notice.is-visible {
   display: block;
   animation: rise 0.4s ease both;
+}.submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
+  transform: none;
+  box-shadow: none;
 }
