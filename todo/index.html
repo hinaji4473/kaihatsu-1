@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TODO | なじんちゅ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../home/style.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="is-checking">
+  <header class="header">
+    <a href="../home/index.html" class="header__brand">
+      <div class="header__logo" aria-hidden="true">な</div>
+      <span class="header__name">なじんちゅ</span>
+    </a>
+    <div class="header__right">
+      <span class="header__user" id="user-name"></span>
+      <a href="#" class="logout" id="logout">ログアウト</a>
+    </div>
+  </header>
+
+  <main class="main main--narrow">
+    <a href="../home/index.html" class="back">← ホームに戻る</a>
+
+    <section class="panel">
+      <div class="panel__head">
+        <h1 class="panel__title">TODO</h1>
+        <p class="panel__count" id="count"></p>
+      </div>
+
+      <form class="todo-form" id="todo-form" novalidate>
+        <input type="text" id="todo-input" placeholder="やることを入力" maxlength="100" autocomplete="off">
+        <button type="submit">追加</button>
+      </form>
+      <p class="form-error" id="form-error"></p>
+
+      <div class="filters" id="filters">
+        <button type="button" class="filter is-active" data-filter="all">全て</button>
+        <button type="button" class="filter" data-filter="active">未完了</button>
+        <button type="button" class="filter" data-filter="done">完了</button>
+      </div>
+
+      <ul class="list" id="list"></ul>
+      <p class="empty" id="empty"></p>
+    </section>
+  </main>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
