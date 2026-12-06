@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>シフト | なじんちゅ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../home/style.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="is-checking">
+  <header class="header">
+    <a href="../home/index.html" class="header__brand">
+      <div class="header__logo" aria-hidden="true">な</div>
+      <span class="header__name">なじんちゅ</span>
+    </a>
+    <div class="header__right">
+      <span class="header__user" id="user-name"></span>
+      <a href="#" class="logout" id="logout">ログアウト</a>
+    </div>
+  </header>
+
+  <main class="main main--narrow">
+    <a href="../home/index.html" class="back">← ホームに戻る</a>
+
+    <section class="panel">
+      <div class="panel__head">
+        <h1 class="panel__title">勤務先</h1>
+      </div>
+
+      <form class="row-form" id="workplace-form" novalidate>
+        <label class="fld fld--wide">
+          <span>勤務先の名前</span>
+          <input type="text" id="workplace-name" maxlength="30" autocomplete="off">
+        </label>
+        <label class="fld">
+          <span>時給(円)</span>
+          <input type="number" id="workplace-wage" min="0" step="10" inputmode="numeric">
+        </label>
+        <label class="fld">
+          <span>1日の交通費(円)</span>
+          <input type="number" id="workplace-transport" min="0" step="10" value="0" inputmode="numeric">
+        </label>
+        <button type="submit" class="btn">追加</button>
+      </form>
+      <p class="form-error" id="workplace-error"></p>
+
+      <ul class="list" id="workplace-list"></ul>
+      <p class="empty" id="workplace-empty"></p>
+    </section>
+
+    <section class="panel">
+      <div class="panel__head">
+        <h2 class="panel__title">シフト</h2>
+        <div class="month-nav">
+          <button type="button" class="month-nav__btn" id="prev-month" aria-label="前の月">‹</button>
+          <span class="month-nav__label" id="month-label"></span>
+          <button type="button" class="month-nav__btn" id="next-month" aria-label="次の月">›</button>
+        </div>
+      </div>
+
+      <form class="row-form" id="shift-form" novalidate>
+        <label class="fld fld--wide">
+          <span>勤務先</span>
+          <select id="shift-workplace"></select>
+        </label>
+        <label class="fld">
+          <span>日付</span>
+          <input type="date" id="shift-date">
+        </label>
+        <label class="fld">
+          <span>開始</span>
+          <input type="time" id="shift-start">
+        </label>
+        <label class="fld">
+          <span>終了</span>
+          <input type="time" id="shift-end">
+        </label>
+        <label class="fld">
+          <span>休憩(分)</span>
+          <input type="number" id="shift-break" min="0" step="5" value="0" inputmode="numeric">
+        </label>
+        <label class="fld">
+          <span>交通費(円)</span>
+          <input type="number" id="shift-transport" min="0" step="10" value="0" inputmode="numeric">
+        </label>
+        <button type="submit" class="btn">追加</button>
+      </form>
+      <p class="form-error" id="shift-error"></p>
+
+      <p class="summary" id="summary"></p>
+      <ul class="list" id="shift-list"></ul>
+      <p class="empty" id="shift-empty"></p>
+    </section>
+  </main>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>

@@ -265,3 +265,14 @@ body {
     font-size: 24px;
   }
 }
+
+/* ログイン状態を確かめるまで、画面を隠す */
+body.is-checking {
+  visibility: hidden;
+}
+
+.card--link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
