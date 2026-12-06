@@ -25,6 +25,7 @@
     <section class="auth__panel">
       <h1 class="panel__title">おかえりなさい</h1>
       <p class="panel__sub">アカウントにログインしてください</p>
+      <p class="notice" id="notice" role="status">登録が完了しました。ログインしてください。</p>
 
       <form class="form" id="login-form" novalidate>
         <div class="field">
@@ -87,6 +88,9 @@
         console.log("入力OK");
       }
     });
+        if (new URLSearchParams(location.search).get("registered") === "1") {
+      document.getElementById("notice").classList.add("is-visible");
+    }
   </script>
 </body>
 </html>

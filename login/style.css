@@ -378,3 +378,21 @@ input.is-invalid {
     gap: 10px;
   }
 }
+
+/* 登録完了のお知らせ */
+.notice {
+  display: none;
+  margin: 0 0 20px;
+  padding: 12px 14px;
+  border: 1px solid #99f6e4;
+  border-radius: 10px;
+  background: #f0fdfa;
+  color: var(--accent-dark);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.notice.is-visible {
+  display: block;
+  animation: rise 0.4s ease both;
+}

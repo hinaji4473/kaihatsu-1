@@ -54,7 +54,7 @@ form.addEventListener("submit", (e) => {
   );
 
   if (nicknameOk && emailOk && passwordOk && confirmOk) {
-    // 登録処理は後のissueで実装
-    console.log("入力OK");
+    // 登録処理は後のissueで実装。今は仮でログイン画面に移動する
+    window.location.href = "../login/index.html?registered=1";
   }
 });
