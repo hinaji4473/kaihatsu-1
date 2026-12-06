@@ -10,43 +10,54 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="login">
-    <header class="brand">
+  <main class="auth">
+    <section class="auth__hero">
       <div class="brand__logo" aria-hidden="true">な</div>
-      <h1 class="brand__name">なじんちゅ</h1>
+      <h2 class="brand__name">なじんちゅ</h2>
       <p class="brand__tagline">今日もここから、はじめよう</p>
-    </header>
+      <ul class="features">
+        <li>シンプルで使いやすい</li>
+        <li>いつでもどこでも続けられる</li>
+        <li>あなたのペースで進められる</li>
+      </ul>
+    </section>
 
-    <form class="form" id="login-form" novalidate>
-      <div class="field">
-        <label for="email">メールアドレス</label>
-        <input type="email" id="email" name="email" placeholder="example@mail.com" autocomplete="email">
-        <p class="error" id="email-error"></p>
-      </div>
+    <section class="auth__panel">
+      <h1 class="panel__title">おかえりなさい</h1>
+      <p class="panel__sub">アカウントにログインしてください</p>
+      <p class="notice" id="notice" role="status">登録が完了しました。ログインしてください。</p>
 
-      <div class="field">
-        <label for="password">パスワード</label>
-        <div class="password">
-          <input type="password" id="password" name="password" autocomplete="current-password">
-          <button type="button" class="password__toggle" id="toggle-password">表示</button>
+      <form class="form" id="login-form" novalidate>
+        <div class="field">
+          <label for="email">メールアドレス</label>
+          <input type="email" id="email" name="email" placeholder="example@mail.com" autocomplete="email">
+          <p class="error" id="email-error"></p>
         </div>
-        <p class="error" id="password-error"></p>
-      </div>
 
-      <div class="options">
-        <label class="check">
-          <input type="checkbox" name="remember">
-          <span>ログイン状態を保持する</span>
-        </label>
-        <a href="#" class="link">パスワードを忘れた方</a>
-      </div>
+        <div class="field">
+          <label for="password">パスワード</label>
+          <div class="password">
+            <input type="password" id="password" name="password" autocomplete="current-password">
+            <button type="button" class="password__toggle" id="toggle-password">表示</button>
+          </div>
+          <p class="error" id="password-error"></p>
+        </div>
 
-      <button type="submit" class="submit">ログイン</button>
-    </form>
+        <div class="options">
+          <label class="check">
+            <input type="checkbox" name="remember">
+            <span>ログイン状態を保持する</span>
+          </label>
+          <a href="#" class="link">パスワードを忘れた方</a>
+        </div>
 
-    <p class="signup">
-      はじめての方は <a href="#" class="link">新規登録</a>
-    </p>
+        <button type="submit" class="submit">ログイン</button>
+      </form>
+
+      <p class="signup">
+        はじめての方は <a href="../signup/index.html" class="link">新規登録</a>
+      </p>
+    </section>
   </main>
 
   <script>
@@ -77,6 +88,9 @@
         console.log("入力OK");
       }
     });
+        if (new URLSearchParams(location.search).get("registered") === "1") {
+      document.getElementById("notice").classList.add("is-visible");
+    }
   </script>
 </body>
 </html>

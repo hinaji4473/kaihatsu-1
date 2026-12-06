@@ -1,9 +1,10 @@
 :root {
   --accent: #0f766e;
+  --accent-light: #14b8a6;
   --accent-dark: #115e59;
   --text: #1f2937;
   --muted: #6b7280;
-  --border: #d1d5db;
+  --border: #d9dee5;
   --error: #dc2626;
 }
 
@@ -18,54 +19,179 @@ body {
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background: linear-gradient(160deg, #f0fdfa 0%, #f3f4f6 60%);
+  position: relative;
+  overflow-x: hidden;
+  background: linear-gradient(160deg, #ecfdf5 0%, #f1f5f9 55%, #e0f2fe 100%);
   color: var(--text);
   font-family: "Zen Maru Gothic", "Hiragino Sans", "Yu Gothic", sans-serif;
 }
 
-.login {
-  width: 100%;
-  max-width: 380px;
-  padding: 36px 32px 28px;
-  background: #fff;
-  border-radius: 16px;
-  box-shadow: 0 4px 20px rgba(15, 118, 110, 0.1);
+/* 背景のぼかした装飾 */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(70px);
+  z-index: 0;
+  pointer-events: none;
 }
 
-/* ブランド部分 */
-.brand {
-  text-align: center;
-  margin-bottom: 28px;
+body::before {
+  width: 360px;
+  height: 360px;
+  top: -100px;
+  left: -80px;
+  background: rgba(20, 184, 166, 0.28);
+}
+
+body::after {
+  width: 320px;
+  height: 320px;
+  right: -80px;
+  bottom: -90px;
+  background: rgba(56, 189, 248, 0.25);
+}
+
+/* 全体カード */
+.auth {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 880px;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 20px 50px rgba(15, 118, 110, 0.15), 0 2px 6px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+  animation: rise 0.6s ease both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 左: ブランドパネル */
+.auth__hero {
+  position: relative;
+  padding: 48px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #fff;
+  background: linear-gradient(155deg, #0f766e 0%, #115e59 55%, #134e4a 100%);
+  overflow: hidden;
+}
+
+.auth__hero::before,
+.auth__hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.auth__hero::before {
+  width: 260px;
+  height: 260px;
+  top: -90px;
+  right: -90px;
+}
+
+.auth__hero::after {
+  width: 200px;
+  height: 200px;
+  bottom: -70px;
+  left: -60px;
+}
+
+.auth__hero > * {
+  position: relative;
+  z-index: 1;
 }
 
 .brand__logo {
-  width: 56px;
-  height: 56px;
-  margin: 0 auto 12px;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 18px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
-  background: var(--accent);
-  color: #fff;
-  font-size: 28px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(4px);
+  font-size: 32px;
   font-weight: 700;
 }
 
 .brand__name {
   margin: 0;
-  font-size: 26px;
+  font-size: 32px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
 }
 
 .brand__tagline {
-  margin: 6px 0 0;
+  margin: 8px 0 28px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.features {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.features li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.features li::before {
+  content: "✓";
+  flex: none;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 12px;
+}
+
+/* 右: フォーム */
+.auth__panel {
+  padding: 48px 40px 36px;
+}
+
+.panel__title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.panel__sub {
+  margin: 6px 0 28px;
   color: var(--muted);
   font-size: 13px;
 }
 
-/* フォーム */
 .field {
   margin-bottom: 4px;
 }
@@ -73,7 +199,7 @@ body {
 .field label {
   display: block;
   margin-bottom: 6px;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
 }
 
@@ -81,22 +207,25 @@ input[type="email"],
 input[type="password"],
 input[type="text"] {
   width: 100%;
-  padding: 11px 12px;
+  padding: 12px 14px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 10px;
+  background-color: #f9fafb;
   font-family: inherit;
   font-size: 16px;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
 }
 
 input:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+  background-color: #fff;
+  box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.12);
 }
 
 input.is-invalid {
   border-color: var(--error);
+  background-color: #fef2f2;
 }
 
 .password {
@@ -104,20 +233,20 @@ input.is-invalid {
 }
 
 .password input {
-  padding-right: 56px;
+  padding-right: 60px;
 }
 
 .password__toggle {
   position: absolute;
   top: 50%;
-  right: 8px;
+  right: 10px;
   transform: translateY(-50%);
   padding: 4px 8px;
   border: none;
   background: none;
   color: var(--muted);
   font-family: inherit;
-  font-size: 13px;
+  font-size: 12px;
   cursor: pointer;
 }
 
@@ -137,7 +266,7 @@ input.is-invalid {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
+  margin: 4px 0 22px;
   font-size: 13px;
 }
 
@@ -155,6 +284,7 @@ input.is-invalid {
 .link {
   color: var(--accent);
   text-decoration: none;
+  font-weight: 500;
 }
 
 .link:hover {
@@ -164,26 +294,105 @@ input.is-invalid {
 /* ボタン */
 .submit {
   width: 100%;
-  padding: 13px;
+  margin-top: 8px;
+  padding: 14px;
   border: none;
-  border-radius: 8px;
-  background: var(--accent);
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent-light), var(--accent));
   color: #fff;
   font-family: inherit;
   font-size: 16px;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   cursor: pointer;
-  transition: background 0.2s;
+  box-shadow: 0 6px 16px rgba(15, 118, 110, 0.3);
+  transition: transform 0.15s, box-shadow 0.15s;
 }
 
 .submit:hover {
-  background: var(--accent-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(15, 118, 110, 0.35);
+}
+
+.submit:active {
+  transform: translateY(0);
 }
 
 .signup {
-  margin: 20px 0 0;
+  margin: 24px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid #eef0f3;
   text-align: center;
   color: var(--muted);
   font-size: 13px;
+}
+
+/* スマホ: 1カラム */
+@media (max-width: 760px) {
+  .auth {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+  }
+
+  .auth__hero {
+    padding: 28px 24px;
+  }
+
+  .brand__logo {
+    width: 52px;
+    height: 52px;
+    margin-bottom: 12px;
+    font-size: 26px;
+  }
+
+  .brand__name {
+    font-size: 26px;
+  }
+
+  .brand__tagline {
+    margin-bottom: 0;
+  }
+
+  .features {
+    display: none;
+  }
+
+  .auth__panel {
+    padding: 28px 24px 24px;
+  }
+}
+
+/* 小さいスマホ */
+@media (max-width: 400px) {
+  body {
+    padding: 12px;
+  }
+
+  .auth__panel {
+    padding: 24px 18px 20px;
+  }
+
+  .options {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+
+/* 登録完了のお知らせ */
+.notice {
+  display: none;
+  margin: 0 0 20px;
+  padding: 12px 14px;
+  border: 1px solid #99f6e4;
+  border-radius: 10px;
+  background: #f0fdfa;
+  color: var(--accent-dark);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.notice.is-visible {
+  display: block;
+  animation: rise 0.4s ease both;
 }
