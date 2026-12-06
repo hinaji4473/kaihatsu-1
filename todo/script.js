@@ -12,11 +12,13 @@ import {
   onSnapshot,
   query,
   orderBy,
-  serverTimestamp
+  serverTimestamp,
+  Timestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const form = document.getElementById("todo-form");
 const input = document.getElementById("todo-input");
+const dueInput = document.getElementById("due-input");
 const addButton = form.querySelector("button");
 const formError = document.getElementById("form-error");
 const list = document.getElementById("list");
@@ -86,16 +88,42 @@ function startListening(uid) {
   );
 }
 
+// 未完了を先に、期限が近い順に、期限なしは最後に並べる
+function sortTodos(items) {
+  return [...items].sort((a, b) => {
+    if (a.done !== b.done) {
+      return a.done ? 1 : -1;
+    }
+    const aDue = a.dueAt ? a.dueAt.toMillis() : Infinity;
+    const bDue = b.dueAt ? b.dueAt.toMillis() : Infinity;
+    if (aDue !== bDue) {
+      return aDue < bDue ? -1 : 1;
+    }
+    return 0;
+  });
+}
+
+function formatDue(timestamp) {
+  return timestamp.toDate().toLocaleString("ja-JP", {
+    month: "numeric",
+    day: "numeric",
+    weekday: "short",
+    hour: "2-digit",
+    minute: "2-digit"
+  });
+}
+
 function render() {
   const active = todos.filter((t) => !t.done).length;
   count.textContent = todos.length === 0 ? "" : "残り " + active + " 件";
 
-  const shown = todos.filter((t) => {
+  const shown = sortTodos(todos).filter((t) => {
     if (currentFilter === "active") return !t.done;
     if (currentFilter === "done") return t.done;
     return true;
   });
 
+  const now = Date.now();
   list.textContent = "";
   for (const todo of shown) {
     const li = document.createElement("li");
@@ -107,9 +135,21 @@ function render() {
     check.setAttribute("aria-label", todo.done ? "未完了に戻す" : "完了にする");
     check.addEventListener("click", () => toggleTodo(todo));
 
+    const body = document.createElement("div");
+    body.className = "todo__body";
+
     const text = document.createElement("span");
     text.className = "todo__text";
     text.textContent = todo.title;
+    body.append(text);
+
+    if (todo.dueAt) {
+      const due = document.createElement("span");
+      const overdue = !todo.done && todo.dueAt.toMillis() < now;
+      due.className = "todo__due" + (overdue ? " is-overdue" : "");
+      due.textContent = (overdue ? "期限切れ " : "") + formatDue(todo.dueAt);
+      body.append(document.createElement("br"), due);
+    }
 
     const remove = document.createElement("button");
     remove.type = "button";
@@ -117,7 +157,7 @@ function render() {
     remove.textContent = "削除";
     remove.addEventListener("click", () => removeTodo(todo));
 
-    li.append(check, text, remove);
+    li.append(check, body, remove);
     list.append(li);
   }
 
@@ -164,14 +204,26 @@ form.addEventListener("submit", async (e) => {
     return;
   }
 
+  let dueAt = null;
+  if (dueInput.value !== "") {
+    const date = new Date(dueInput.value);
+    if (Number.isNaN(date.getTime())) {
+      formError.textContent = "期限の日時が正しくありません";
+      return;
+    }
+    dueAt = Timestamp.fromDate(date);
+  }
+
   addButton.disabled = true;
   try {
     await addDoc(todosRef, {
       title: title,
       done: false,
+      dueAt: dueAt,
       createdAt: serverTimestamp()
     });
     input.value = "";
+    dueInput.value = "";
     input.focus();
   } catch (error) {
     console.error(error);
@@ -192,3 +244,6 @@ filters.addEventListener("click", (e) => {
   }
   render();
 });
+
+// 期限切れの表示を、1分ごとに更新する
+setInterval(render, 60000);

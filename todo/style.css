@@ -236,3 +236,58 @@ a.header__brand {
     padding: 0 18px;
   }
 }
+
+/* 期限の入力 */
+.todo-form {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.todo-form input.todo-form__text {
+  flex: 1 1 100%;
+}
+
+.todo-form__due {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.todo-form__due input {
+  flex: 1;
+  padding: 10px 12px;
+  font-size: 14px;
+}
+
+.todo-form button {
+  padding: 12px 24px;
+}
+
+/* 一覧の期限表示 */
+.todo__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.todo__due {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #f0fdfa;
+  color: var(--accent);
+  font-size: 12px;
+}
+
+.todo__due.is-overdue {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.todo.is-done .todo__due {
+  background: #f1f5f9;
+  color: var(--muted);
+}

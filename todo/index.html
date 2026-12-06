@@ -31,8 +31,12 @@
         <p class="panel__count" id="count"></p>
       </div>
 
-      <form class="todo-form" id="todo-form" novalidate>
-        <input type="text" id="todo-input" placeholder="やることを入力" maxlength="100" autocomplete="off">
+    <form class="todo-form" id="todo-form" novalidate>
+        <input type="text" id="todo-input" class="todo-form__text" placeholder="やることを入力" maxlength="100" autocomplete="off">
+        <label class="todo-form__due">
+          <span>期限</span>
+          <input type="datetime-local" id="due-input">
+        </label>
         <button type="submit">追加</button>
       </form>
       <p class="form-error" id="form-error"></p>
