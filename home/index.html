@@ -9,15 +9,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="is-checking">
   <header class="header">
     <div class="header__brand">
       <div class="header__logo" aria-hidden="true">な</div>
       <span class="header__name">なじんちゅ</span>
     </div>
     <div class="header__right">
-      <span class="header__user">ゲストさん</span>
-      <a href="../login/index.html" class="logout">ログアウト</a>
+    <span class="header__user" id="user-name"></span>
+      <a href="../login/index.html" class="logout" id="logout">ログアウト</a>
     </div>
   </header>
 
@@ -63,7 +63,13 @@
     </section>
   </main>
 
-  <script>
+  <script type="module">
+    import { auth } from "../firebase.js";
+    import {
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
     const hour = new Date().getHours();
     let greeting = "こんにちは";
     if (hour < 11) {
@@ -71,13 +77,51 @@
     } else if (hour >= 18) {
       greeting = "こんばんは";
     }
-    document.getElementById("greeting").textContent = greeting;
 
     document.getElementById("date").textContent = new Date().toLocaleDateString("ja-JP", {
       year: "numeric",
       month: "long",
       day: "numeric",
       weekday: "long"
+    });
+
+    // ログイン状態が変わったときに呼ばれる(ログアウトした直後も呼ばれる)
+    onAuthStateChanged(auth, (user) => {
+      if (!user) {
+        window.location.replace("../login/index.html");
+        return;
+      }
+      const name = user.displayName || user.email;
+      document.getElementById("user-name").textContent = name + "さん";
+      document.getElementById("greeting").textContent = greeting + "、" + name + "さん";
+      document.body.classList.remove("is-checking");
+    });
+
+    // ページを離れるときに画面を隠す(保存された表示が、そのまま見えないようにする)
+    window.addEventListener("pagehide", () => {
+      document.body.classList.add("is-checking");
+    });
+
+    // 「戻る」で復元されたとき、ログイン状態をもう一度確認する
+    window.addEventListener("pageshow", (event) => {
+      if (!event.persisted) {
+        return;
+      }
+      if (auth.currentUser) {
+        document.body.classList.remove("is-checking");
+      } else {
+        window.location.replace("../login/index.html");
+      }
+    });
+
+    document.getElementById("logout").addEventListener("click", async (e) => {
+      e.preventDefault();
+      try {
+        // ログアウトすると、上の onAuthStateChanged がログイン画面へ移動させる
+        await signOut(auth);
+      } catch (error) {
+        console.error(error);
+      }
     });
   </script>
 </body>
