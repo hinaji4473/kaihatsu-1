@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>収入 | なじんちゅ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../home/style.css">
+  <link rel="stylesheet" href="../shift/style.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="is-checking">
+  <header class="header">
+    <a href="../home/index.html" class="header__brand">
+      <div class="header__logo" aria-hidden="true">な</div>
+      <span class="header__name">なじんちゅ</span>
+    </a>
+    <div class="header__right">
+      <span class="header__user" id="user-name"></span>
+      <a href="#" class="logout" id="logout">ログアウト</a>
+    </div>
+  </header>
+
+  <main class="main main--narrow">
+    <a href="../home/index.html" class="back">← ホームに戻る</a>
+
+    <section class="income-hero">
+      <div class="income-hero__top">
+        <p class="income-hero__label" id="hero-label">見込み収入</p>
+        <div class="month-nav">
+          <button type="button" class="month-nav__btn" id="prev-month" aria-label="前の月">‹</button>
+          <span class="month-nav__label" id="month-label"></span>
+          <button type="button" class="month-nav__btn" id="next-month" aria-label="次の月">›</button>
+        </div>
+      </div>
+      <p class="income-hero__value" id="total">¥0</p>
+      <p class="income-hero__sub" id="total-sub"></p>
+
+      <div class="stats-row">
+        <div class="stats-row__item">
+          <p class="stats-row__label">出勤日数</p>
+          <p class="stats-row__value" id="days">0日</p>
+        </div>
+        <div class="stats-row__item">
+          <p class="stats-row__label">勤務時間</p>
+          <p class="stats-row__value" id="hours">0時間</p>
+        </div>
+        <div class="stats-row__item">
+          <p class="stats-row__label" id="year-label">年間の累計</p>
+          <p class="stats-row__value" id="year-total">¥0</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel__head">
+        <h2 class="panel__title">勤務先ごと</h2>
+      </div>
+      <ul class="list" id="workplace-list"></ul>
+      <p class="empty" id="workplace-empty"></p>
+    </section>
+
+    <section class="panel">
+      <div class="panel__head">
+        <h2 class="panel__title" id="chart-title">月ごとの収入</h2>
+      </div>
+      <div class="bars" id="bars"></div>
+      <p class="note">棒を押すと、その月に切り替わります。</p>
+    </section>
+
+    <p class="note note--page">
+      シフトに登録した時給、勤務時間(休憩を除く)、交通費から計算した見込みです。
+      円未満は、シフトごとに切り捨てています。深夜の割増や、税金は含みません。
+    </p>
+  </main>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
