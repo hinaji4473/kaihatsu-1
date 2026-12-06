@@ -84,8 +84,9 @@
       const emailOk = validate(emailInput, "email-error", "メールアドレスを入力してください");
       const passwordOk = validate(passwordInput, "password-error", "パスワードを入力してください");
       if (emailOk && passwordOk) {
-        // ログイン処理は後のissueで実装
-        console.log("入力OK");
+      // 仮の動き: 入力が埋まっていればホーム画面へ移動する
+      // 本物の照合は、サーバーを作るissueで実装する
+      window.location.href = "../home/index.html";
       }
     });
         if (new URLSearchParams(location.search).get("registered") === "1") {
