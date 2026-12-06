@@ -1,0 +1,25 @@
+.strength {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  margin: 8px 0 0;
+}
+
+.strength span {
+  height: 4px;
+  border-radius: 2px;
+  background: #e5e7eb;
+  transition: background 0.3s;
+}
+
+.strength[data-level="1"] span:nth-child(-n + 1) { background: #ef4444; }
+.strength[data-level="2"] span:nth-child(-n + 2) { background: #f59e0b; }
+.strength[data-level="3"] span:nth-child(-n + 3) { background: #84cc16; }
+.strength[data-level="4"] span:nth-child(-n + 4) { background: #10b981; }
+
+.strength__label {
+  min-height: 18px;
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
