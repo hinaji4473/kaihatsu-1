@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ホーム | なじんちゅ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header__brand">
+      <div class="header__logo" aria-hidden="true">な</div>
+      <span class="header__name">なじんちゅ</span>
+    </div>
+    <div class="header__right">
+      <span class="header__user">ゲストさん</span>
+      <a href="../login/index.html" class="logout">ログアウト</a>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="welcome">
+      <p class="welcome__date" id="date"></p>
+      <h1 class="welcome__title" id="greeting">こんにちは</h1>
+      <p class="welcome__text">今日もここから、はじめよう</p>
+    </section>
+
+    <section class="stats">
+      <div class="stat">
+        <p class="stat__label">項目1</p>
+        <p class="stat__value">--</p>
+      </div>
+      <div class="stat">
+        <p class="stat__label">項目2</p>
+        <p class="stat__value">--</p>
+      </div>
+      <div class="stat">
+        <p class="stat__label">項目3</p>
+        <p class="stat__value">--</p>
+      </div>
+    </section>
+
+    <h2 class="section-title">メニュー</h2>
+    <section class="cards">
+      <article class="card">
+        <span class="card__tag">準備中</span>
+        <h3 class="card__title">カード1</h3>
+        <p class="card__body">ここに内容が入ります。</p>
+      </article>
+      <article class="card">
+        <span class="card__tag">準備中</span>
+        <h3 class="card__title">カード2</h3>
+        <p class="card__body">ここに内容が入ります。</p>
+      </article>
+      <article class="card">
+        <span class="card__tag">準備中</span>
+        <h3 class="card__title">カード3</h3>
+        <p class="card__body">ここに内容が入ります。</p>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const hour = new Date().getHours();
+    let greeting = "こんにちは";
+    if (hour < 11) {
+      greeting = "おはようございます";
+    } else if (hour >= 18) {
+      greeting = "こんばんは";
+    }
+    document.getElementById("greeting").textContent = greeting;
+
+    document.getElementById("date").textContent = new Date().toLocaleDateString("ja-JP", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+      weekday: "long"
+    });
+  </script>
+</body>
+</html>

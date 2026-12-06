@@ -1,0 +1,267 @@
+:root {
+  --accent: #0f766e;
+  --accent-light: #14b8a6;
+  --accent-dark: #115e59;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #e2e8f0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(160deg, #ecfdf5 0%, #f1f5f9 55%, #e0f2fe 100%);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: "Zen Maru Gothic", "Hiragino Sans", "Yu Gothic", sans-serif;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ヘッダー */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header__logo {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent-light), var(--accent));
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.header__name {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.header__right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header__user {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.logout {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--text);
+  font-size: 13px;
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.logout:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* メイン */
+.main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 24px 56px;
+}
+
+/* あいさつ */
+.welcome {
+  position: relative;
+  overflow: hidden;
+  padding: 36px 36px 40px;
+  border-radius: 24px;
+  background: linear-gradient(155deg, #0f766e 0%, #115e59 55%, #134e4a 100%);
+  color: #fff;
+  box-shadow: 0 20px 50px rgba(15, 118, 110, 0.18);
+  animation: rise 0.6s ease both;
+}
+
+.welcome::before,
+.welcome::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.welcome::before {
+  width: 280px;
+  height: 280px;
+  top: -110px;
+  right: -70px;
+}
+
+.welcome::after {
+  width: 200px;
+  height: 200px;
+  bottom: -90px;
+  right: 180px;
+}
+
+.welcome > * {
+  position: relative;
+  z-index: 1;
+}
+
+.welcome__date {
+  margin: 0 0 8px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 13px;
+}
+
+.welcome__title {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.welcome__text {
+  margin: 10px 0 0;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+}
+
+/* 数字のタイル */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+  animation: rise 0.6s 0.1s ease both;
+}
+
+.stat {
+  padding: 20px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(15, 118, 110, 0.08);
+}
+
+.stat__label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.stat__value {
+  margin: 6px 0 0;
+  color: var(--accent);
+  font-size: 30px;
+  font-weight: 700;
+}
+
+/* カード */
+.section-title {
+  margin: 36px 0 14px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  animation: rise 0.6s 0.2s ease both;
+}
+
+.card {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: #99f6e4;
+  box-shadow: 0 10px 24px rgba(15, 118, 110, 0.12);
+}
+
+.card__tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #f0fdfa;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.card__title {
+  margin: 12px 0 6px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.card__body {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* スマホ */
+@media (max-width: 640px) {
+  .header {
+    padding: 12px 16px;
+  }
+
+  .header__user {
+    display: none;
+  }
+
+  .main {
+    padding: 20px 16px 40px;
+  }
+
+  .welcome {
+    padding: 28px 24px 32px;
+  }
+
+  .welcome__title {
+    font-size: 24px;
+  }
+}
