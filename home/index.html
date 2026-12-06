@@ -16,7 +16,7 @@
       <span class="header__name">なじんちゅ</span>
     </div>
     <div class="header__right">
-    <span class="header__user" id="user-name"></span>
+      <span class="header__user" id="user-name"></span>
       <a href="../login/index.html" class="logout" id="logout">ログアウト</a>
     </div>
   </header>
@@ -29,22 +29,6 @@
     </section>
 
     <section class="stats">
-      <div class="stat">
-        <p class="stat__label">項目1</p>
-        <p class="stat__value">--</p>
-      </div>
-      <div class="stat">
-        <p class="stat__label">項目2</p>
-        <p class="stat__value">--</p>
-      </div>
-      <div class="stat">
-        <p class="stat__label">項目3</p>
-        <p class="stat__value">--</p>
-      </div>
-    </section>
-
-    <h2 class="section-title">メニュー</h2>
-    <section class="stats">
       <a href="../todo/index.html" class="stat stat--link">
         <p class="stat__label">未完了のTODO</p>
         <p class="stat__value" id="stat-todo">--</p>
@@ -55,16 +39,34 @@
         <p class="stat__value" id="stat-income">--</p>
         <p class="stat__sub" id="stat-income-sub"></p>
       </a>
-      <a href="../calendar/index.html" class="card card--link">
-        <span class="card__tag">利用できます</span>
-        <h3 class="card__title">カレンダー</h3>
-        <p class="card__body">シフトとTODOの期限を、月のカレンダーで一覧できます。</p>
-      </a>
-    </section>
       <a href="../shift/index.html" class="stat stat--link">
         <p class="stat__label">次のシフト</p>
         <p class="stat__value stat__value--text" id="stat-shift">--</p>
         <p class="stat__sub" id="stat-shift-sub"></p>
+      </a>
+    </section>
+
+    <h2 class="section-title">メニュー</h2>
+    <section class="cards">
+      <a href="../todo/index.html" class="card card--link">
+        <span class="card__tag">利用できます</span>
+        <h3 class="card__title">TODO</h3>
+        <p class="card__body">やることを追加して、終わったらチェックします。</p>
+      </a>
+      <a href="../shift/index.html" class="card card--link">
+        <span class="card__tag">利用できます</span>
+        <h3 class="card__title">シフト</h3>
+        <p class="card__body">勤務先とシフトを登録して、月ごとに確認します。</p>
+      </a>
+      <a href="../income/index.html" class="card card--link">
+        <span class="card__tag">利用できます</span>
+        <h3 class="card__title">収入</h3>
+        <p class="card__body">シフトから、月ごとの見込み収入を計算します。</p>
+      </a>
+      <a href="../calendar/index.html" class="card card--link">
+        <span class="card__tag">利用できます</span>
+        <h3 class="card__title">カレンダー</h3>
+        <p class="card__body">シフトとTODOの期限を、月のカレンダーで一覧できます。</p>
       </a>
     </section>
   </main>
