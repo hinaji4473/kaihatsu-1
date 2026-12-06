@@ -1,8 +1,17 @@
+import { auth } from "../firebase.js";
+import {
+  createUserWithEmailAndPassword,
+  updateProfile,
+  signOut
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
 const form = document.getElementById("signup-form");
 const nickname = document.getElementById("nickname");
 const email = document.getElementById("email");
 const password = document.getElementById("password");
 const passwordConfirm = document.getElementById("password-confirm");
+const submitButton = form.querySelector(".submit");
+const formError = document.getElementById("form-error");
 
 function setError(input, errorId, message) {
   document.getElementById(errorId).textContent = message;
@@ -24,8 +33,24 @@ password.addEventListener("input", () => {
     ["", "弱い", "もう少し", "良い", "強い"][score];
 });
 
-form.addEventListener("submit", (e) => {
+function messageFor(code) {
+  switch (code) {
+    case "auth/email-already-in-use":
+      return "このメールアドレスは、すでに登録されています";
+    case "auth/invalid-email":
+      return "メールアドレスの形式が正しくありません";
+    case "auth/weak-password":
+      return "パスワードが弱すぎます。もっと長くしてください";
+    case "auth/network-request-failed":
+      return "通信に失敗しました。接続を確認してください";
+    default:
+      return "登録に失敗しました。時間をおいて、もう一度お試しください";
+  }
+}
+
+form.addEventListener("submit", async (e) => {
   e.preventDefault();
+  formError.textContent = "";
 
   const nicknameOk = setError(
     nickname, "nickname-error",
@@ -53,8 +78,27 @@ form.addEventListener("submit", (e) => {
     passwordConfirm.value !== password.value ? "パスワードが一致しません" : ""
   );
 
-  if (nicknameOk && emailOk && passwordOk && confirmOk) {
-    // 登録処理は後のissueで実装。今は仮でログイン画面に移動する
+  if (!(nicknameOk && emailOk && passwordOk && confirmOk)) {
+    return;
+  }
+
+  submitButton.disabled = true;
+  submitButton.textContent = "登録中…";
+
+  try {
+    const credential = await createUserWithEmailAndPassword(
+      auth,
+      email.value.trim(),
+      password.value
+    );
+    await updateProfile(credential.user, { displayName: nickname.value.trim() });
+    // 登録後は、ログイン画面でもう一度入力してもらうので、いったんログアウトする
+    await signOut(auth);
     window.location.href = "../login/index.html?registered=1";
+  } catch (error) {
+    console.error(error);
+    formError.textContent = messageFor(error.code);
+    submitButton.disabled = false;
+    submitButton.textContent = "登録する";
   }
 });
