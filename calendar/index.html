@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>カレンダー | なじんちゅ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../home/style.css">
+  <link rel="stylesheet" href="../shift/style.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="is-checking">
+  <header class="header">
+    <a href="../home/index.html" class="header__brand">
+      <div class="header__logo" aria-hidden="true">な</div>
+      <span class="header__name">なじんちゅ</span>
+    </a>
+    <div class="header__right">
+      <span class="header__user" id="user-name"></span>
+      <a href="#" class="logout" id="logout">ログアウト</a>
+    </div>
+  </header>
+
+  <main class="main">
+    <a href="../home/index.html" class="back">← ホームに戻る</a>
+
+    <section class="panel">
+      <div class="panel__head panel__head--wrap">
+        <h1 class="panel__title">カレンダー</h1>
+        <div class="cal-controls">
+          <button type="button" class="today-btn" id="today-btn">今日</button>
+          <div class="month-nav">
+            <button type="button" class="month-nav__btn" id="prev-month" aria-label="前の月">‹</button>
+            <span class="month-nav__label" id="month-label"></span>
+            <button type="button" class="month-nav__btn" id="next-month" aria-label="次の月">›</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span class="legend__item"><i class="dot dot--shift"></i>シフト</span>
+        <span class="legend__item"><i class="dot dot--todo"></i>TODOの期限</span>
+        <span class="legend__item"><i class="dot dot--overdue"></i>期限切れ</span>
+      </div>
+      <p class="summary" id="summary"></p>
+
+      <div class="weekdays" aria-hidden="true">
+        <span class="weekday weekday--sun">日</span>
+        <span class="weekday">月</span>
+        <span class="weekday">火</span>
+        <span class="weekday">水</span>
+        <span class="weekday">木</span>
+        <span class="weekday">金</span>
+        <span class="weekday weekday--sat">土</span>
+      </div>
+      <div class="cal" id="cal"></div>
+      <p class="form-error" id="error"></p>
+    </section>
+
+    <section class="panel">
+      <div class="panel__head">
+        <h2 class="panel__title" id="detail-title"></h2>
+      </div>
+      <div id="detail-body"></div>
+    </section>
+  </main>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
