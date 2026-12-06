@@ -276,3 +276,34 @@ body.is-checking {
   color: inherit;
   text-decoration: none;
 }
+
+/* まとめのタイル */
+.stat--link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat--link:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(15, 118, 110, 0.14);
+}
+
+.stat__value--text {
+  margin-top: 10px;
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+.stat__sub {
+  min-height: 16px;
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.stat__sub.is-alert {
+  color: #dc2626;
+  font-weight: 700;
+}
